@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Блог Microsoft - Новости и статьи</title>
+    <link rel="website icon" type="png"
+    href="./img/Microsoft_logo.svg-removebg-preview.png">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        :root {
+            --primary-blue: #0078D4;
+            --primary-dark: #006CBE;
+            --secondary-blue: #0099FF;
+            --light-gray: #f3f3f3;
+            --dark-gray: #333;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+            margin-top: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Хедер */
+        .microsoft-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .microsoft-header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 40px;
+        }
+
+        .microsoft-logo {
+            display: flex;
+            align-items: center;
+            height: 30px;
+        }
+
+        .microsoft-logo a {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .microsoft-logo img {
+            height: 100%;
+            width: auto;
+        }
+
+        .main-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            gap: 20px;
+        }
+
+        .main-menu li {
+            position: relative;
+            height: 100%;
+        }
+
+        .main-menu a {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            padding: 0 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .main-menu a:hover,
+        .main-menu a.active {
+            color: var(--primary-blue);
+        }
+
+        .main-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-blue);
+            transition: all 0.2s ease;
+            transform: translateX(-50%);
+        }
+
+        .main-menu a:hover::after,
+        .main-menu a.active::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-icon,
+        .account-icon {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+
+        .search-icon:hover,
+        .account-icon:hover {
+            background-color: #f3f3f3;
+            color: var(--primary-blue);
+        }
+
+        /* Hero секция */
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 120px 20px 80px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .page-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        /* Контент */
+        .content-section {
+            padding: 5rem 0;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: white;
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-image {
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-image i {
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .blog-category {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: white;
+            color: var(--primary-blue);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        .blog-meta i {
+            color: var(--primary-blue);
+        }
+
+        .blog-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+            line-height: 1.3;
+        }
+
+        .blog-excerpt {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .read-more-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-blue);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .read-more-btn:hover {
+            gap: 0.7rem;
+            color: var(--primary-dark);
+        }
+
+        .featured-post {
+            background: white;
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .featured-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .featured-image {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+
+        .featured-image i {
+            font-size: 6rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .featured-text {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-badge {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+
+        .featured-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .featured-text p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #f3f3f3;
+            padding: 3rem 0;
+            margin-top: 5rem;
+            border-top: 1px solid #eaeaea;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #ddd;
+            margin-top: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 992px) {
+            .featured-content {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-image {
+                min-height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-menu {
+                display: none;
+            }
+
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .page-hero p {
+                font-size: 1.1rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-text {
+                padding: 2rem;
+            }
+
+            .featured-text h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="microsoft-header">
+        <div class="container">
+            <div class="microsoft-logo">
+                <a href="index.html">
+                    <img src="https://uhf.microsoft.com/images/microsoft/RE1Mu3b.png" alt="Microsoft" />
+                </a>
+            </div>
+            
+            <ul class="main-menu">
+                <li><a href="company.html">О компании</a></li>
+                <li><a href="reviews.html">Отзывы</a></li>
+                <li><a href="blog.html" class="active">Блог</a></li>
+                <li><a href="team.html">Команда</a></li>
+            </ul>
+            
+            <div class="header-actions">
+                <div class="search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="account-icon">
+                    <i class="far fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-hero">
+        <div class="container">
+            <h1>Блог Microsoft</h1>
+            <p>Новости, инсайты и истории из мира технологий</p>
+        </div>
+    </div>
+
+    <section class="content-section">
+        <div class="container">
+            <!-- Основной пост -->
+            <div class="featured-post">
+                <div class="featured-content">
+                    <div class="featured-image">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="featured-text">
+                        <span class="featured-badge">ОСНОВНОЕ</span>
+                        <h2>Будущее ИИ: Microsoft представляет новую эру интеллектуальных систем</h2>
+                        <p>Искусственный интеллект трансформирует способ, которым мы работаем и взаимодействуем с технологиями. Узнайте о последних прорывах Microsoft в области искусственного интеллекта и том, как они меняют будущее.</p>
+                        <a href="#" class="read-more-btn">Читать далее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Сетка статей -->
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-cloud"></i>
+                        <span class="blog-category">Azure</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> 18 ноября 2025</span>
+                            <span><i class="far fa-clock"></i> 5 мин</span>
+                        </div>
+                        <h3>10 способов оптимизировать расходы на Azure</h3>
+                        <p class="blog-excerpt">Узнайте, как эффективно управлять облачными ресурсами и снижать издержки без потери производительности.</p>
+                        <a href="#" class="read-more-btn">Читать <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-shield-alt"></i>
+                        <span class="blog-category">Безопасность</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> 15 ноября 2025</span>
+                            <span><i class="far fa-clock"></i> 7 мин</span>
+                        </div>
+                        <h3>Кибербезопасность в 2025: Тренды и угрозы</h3>
+                        <p class="blog-excerpt">Обзор актуальных угроз кибербезопасности и способов защиты с помощью решений Microsoft Security.</p>
+                        <a href="#" class="read-more-btn">Читать <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-users"></i>
+                        <span class="blog-category">Teams</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> 12 ноября 2025</span>
+                            <span><i class="far fa-clock"></i> 4 мин</span>
+                        </div>
+                        <h3>Новые функции Microsoft Teams для гибридной работы</h3>
+                        <p class="blog-excerpt">Познакомьтесь с новыми возможностями Teams, разработанными специально для эффективного сотрудничества.</p>
+                        <a href="#" class="read-more-btn">Читать <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fab fa-windows"></i>
+                        <span class="blog-category">Windows</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> 8 ноября 2025</span>
+                            <span><i class="far fa-clock"></i> 6 мин</span>
+                        </div>
+                        <h3>Windows 12: Что мы знаем о следующей версии</h3>
+                        <p class="blog-excerpt">Первые подробности о новой операционной системе, которая обещает стать самой инновационной за всю историю.</p>
+                        <a href="#" class="read-more-btn">Читать <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="blog-category">Power BI</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> 3 ноября 2025</span>
+                            <span><i class="far fa-clock"></i> 8 мин</span>
+                        </div>
+                        <h3>Визуализация данных: Лучшие практики Power BI</h3>
+                        <p class="blog-excerpt">Практическое руководство по созданию эффективных и понятных дашбордов для бизнес-аналитики.</p>
+                        <a href="#" class="read-more-btn">Читать <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-leaf"></i>
+                        <span class="blog-category">Экология</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> 28 октября 2025</span>
+                            <span><i class="far fa-clock"></i> 5 мин</span>
+                        </div>
+                        <h3>Зеленые технологии: путь Microsoft к углеродной нейтральности</h3>
+                        <p class="blog-excerpt">Как компания использует инновации для защиты окружающей среды и достижения устойчивого будущего.</p>
+                        <a href="#" class="read-more-btn">Читать <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-columns">
+                <div class="footer-column">
+                    <h4>Что нового?</h4>
+                    <div class="footer-links">
+                        <a href="copilot.html">Copilot для организаций</a>
+                        <a href="m365.html">Microsoft 365</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Microsoft Store</h4>
+                    <div class="footer-links">
+                        <a href="profile.html">Профиль учетной записи</a>
+                        <a href="returns.html">Возврат товаров</a>
+                        <a href="tracking.html">Отслеживание заказа</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Для образования</h4>
+                    <div class="footer-links">
+                        <a href="education.html">Microsoft для образования</a>
+                        <a href="education-devices.html">Устройства для образования</a>
+                        <a href="teams-education.html">Microsoft Teams для образования</a>
+                        <a href="m365-education.html">Microsoft 365 для образования</a>
+                        <a href="office-education.html">Office для образования</a>
+                        <a href="teacher-training.html">Подготовка и профессиональное развитие преподавателей</a>
+                        <a href="special-offers.html">Специальные предложения для учащихся и родителей</a>
+                        <a href="azure-students.html">Azure для учащихся</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Для бизнеса</h4>
+                    <div class="footer-links">
+                        <a href="cloud-business.html">Microsoft Cloud</a>
+                        <a href="security-business.html">Microsoft Security</a>
+                        <a href="azure-business.html">Azure</a>
+                        <a href="dynamics365-business.html">Dynamics 365</a>
+                        <a href="m365-business.html">Microsoft 365</a>
+                        <a href="advertising.html">Microsoft Advertising</a>
+                        <a href="m365-copilot-business.html">Microsoft 365 Copilot</a>
+                        <a href="teams-business.html">Microsoft Teams</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Разработчики и ИТ</h4>
+                    <div class="footer-links">
+                        <a href="dev-program.html">Программа Майкрософт для разработчиков</a>
+                        <a href="docs.html">Документация</a>
+                        <a href="learn.html">Microsoft Learn</a>
+                        <a href="community.html">Сообщество Microsoft Tech</a>
+                        <a href="marketplace.html">Microsoft Marketplace</a>
+                        <a href="power-platform.html">Microsoft Power Platform</a>
+                        <a href="visual-studio.html">Visual Studio</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Компания</h4>
+                    <div class="footer-links">
+                        <a href="careers.html">Вакансии</a>
+                        <a href="about.html">О корпорации Майкрософт</a>
+                        <a href="investors.html">Инвесторы</a>
+                        <a href="sustainability.html">Экологическая устойчивость</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-left">
+                    <div class="footer-language">
+                        <span>Русский (Казахстан)</span>
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <a href="privacy.html">Ваши варианты выбора параметров конфиденциальности</a>
+                    <a href="medical-privacy.html">Конфиденциальность медицинских сведений потребителей</a>
+                </div>
+                <div class="footer-bottom-right">
+                    <a href="contact.html">Связаться с Microsoft</a>
+                    <a href="privacy.html">Конфиденциальность</a>
+                    <a href="terms.html">Условия использования</a>
+                    <a href="trademarks.html">Товарные знаки</a>
+                    <a href="advertising.html">Сведения о рекламе</a>
+                    <div class="copyright">© Microsoft 2025</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.js"></script>
+
+<script>
+    // Безопасное добавление обработчиков событий
+    function addSafeEventListener(element, event, handler) {
+        if (element) {
+            element.addEventListener(event, handler);
+        }
+    }
+
+    // Хедер при скролле
+    addSafeEventListener(window, 'scroll', function () {
+        const header = document.querySelector('.microsoft-header');
+        if (header) {
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        }
+    });
+
+    // Выпадающее меню продуктов
+    const productsDropdown = document.querySelector('.all-products-dropdown');
+    const productsMenu = document.querySelector('.products-menu');
+    
+    if (productsDropdown && productsMenu) {
+        productsDropdown.addEventListener('click', function (e) {
+            e.stopPropagation();
+            productsDropdown.classList.toggle('active');
+            productsMenu.classList.toggle('active');
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!productsDropdown.contains(e.target)) {
+                productsDropdown.classList.remove('active');
+                productsMenu.classList.remove('active');
+            }
+        });
+    }
+
+    // Анимация при скролле
+    const animateElements = document.querySelectorAll('.animate-on-scroll');
+    if (animateElements.length > 0) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        animateElements.forEach(element => {
+            observer.observe(element);
+        });
+    }
+
+    // УДАЛЕН КОД, КОТОРЫЙ БЛОКИРОВАЛ ПЕРЕХОД ПО ССЫЛКАМ
+    // Вместо этого просто добавляем активный класс при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+        
+        document.querySelectorAll('.main-menu a').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === currentPath) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    });
+
+    // Поиск и аккаунт
+    addSafeEventListener(document.querySelector('.search-icon'), 'click', function () {
+        alert('Функция поиска будет доступна в полной версии');
+    });
+
+    addSafeEventListener(document.querySelector('.account-icon'), 'click', function () {
+        alert('Пожалуйста, войдите в свой аккаунт Microsoft');
+    });
+
+    // Клик по логотипу - переход на главную
+    addSafeEventListener(document.querySelector('.microsoft-logo'), 'click', function (e) {
+        e.preventDefault();
+        window.location.href = 'index.html';
+    });
+</script>
+
+    <script src="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.js"></script>
+</body>
+</html>

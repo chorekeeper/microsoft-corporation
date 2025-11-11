@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы клиентов Microsoft</title>
+    <link rel="website icon" type="png"
+    href="./img/Microsoft_logo.svg-removebg-preview.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --primary-blue: #0078D4;
+            --primary-dark: #006CBE;
+            --secondary-blue: #0099FF;
+            --light-gray: #f3f3f3;
+            --dark-gray: #333;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+            color: #333;
+            margin-top: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Хедер */
+        .microsoft-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .microsoft-header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 40px;
+        }
+
+        .microsoft-logo {
+            display: flex;
+            align-items: center;
+            height: 30px;
+        }
+
+        .microsoft-logo a {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .microsoft-logo img {
+            height: 100%;
+            width: auto;
+        }
+
+        .main-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            gap: 20px;
+        }
+
+        .main-menu li {
+            position: relative;
+            height: 100%;
+        }
+
+        .main-menu a {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            padding: 0 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .main-menu a:hover,
+        .main-menu a.active {
+            color: var(--primary-blue);
+        }
+
+        .main-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-blue);
+            transition: all 0.2s ease;
+            transform: translateX(-50%);
+        }
+
+        .main-menu a:hover::after,
+        .main-menu a.active::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-icon,
+        .account-icon {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+
+        .search-icon:hover,
+        .account-icon:hover {
+            background-color: #f3f3f3;
+            color: var(--primary-blue);
+        }
+
+        /* Hero секция */
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 120px 20px 80px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .page-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        /* Контент */
+        .content-section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--dark-gray);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .review-card {
+            background: white;
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .reviewer-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .reviewer-info h3 {
+            margin: 0 0 0.3rem 0;
+            font-size: 1.2rem;
+            color: var(--dark-gray);
+        }
+
+        .reviewer-title {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .review-stars {
+            color: #ffa500;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .review-text {
+            color: #555;
+            line-height: 1.7;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-date {
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        .rating-summary {
+            background: white;
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            padding: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .rating-number {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .rating-stars {
+            color: #ffa500;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .rating-count {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #f3f3f3;
+            padding: 3rem 0;
+            margin-top: 5rem;
+            border-top: 1px solid #eaeaea;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #ddd;
+            margin-top: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-menu {
+                display: none;
+            }
+
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .page-hero p {
+                font-size: 1.1rem;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="microsoft-header">
+        <div class="container">
+            <div class="microsoft-logo">
+                <a href="index.html">
+                    <img src="https://uhf.microsoft.com/images/microsoft/RE1Mu3b.png" alt="Microsoft" />
+                </a>
+            </div>
+            
+            <ul class="main-menu">
+                <li><a href="company.html">О компании</a></li>
+                <li><a href="reviews.html" class="active">Отзывы</a></li>
+                <li><a href="blog.html">Блог</a></li>
+                <li><a href="team.html">Команда</a></li>
+            </ul>
+            
+            <div class="header-actions">
+                <div class="search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="account-icon">
+                    <i class="far fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-hero">
+        <div class="container">
+            <h1>Отзывы клиентов</h1>
+            <p>Узнайте, что говорят наши клиенты о продуктах и услугах Microsoft</p>
+        </div>
+    </div>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="rating-summary">
+                <div class="rating-number">4.8</div>
+                <div class="rating-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <div class="rating-count">Основано на 15,847 отзывах</div>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">АС</div>
+                        <div class="reviewer-info">
+                            <h3>Алексей Смирнов</h3>
+                            <div class="reviewer-title">CTO, TechCorp</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-text">
+                        "Azure полностью изменил наш подход к инфраструктуре. Масштабируемость и надежность платформы позволили нам сосредоточиться на разработке продукта, а не на поддержке серверов."
+                    </div>
+                    <div class="review-date">15 ноября 2025</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">МК</div>
+                        <div class="reviewer-info">
+                            <h3>Мария Козлова</h3>
+                            <div class="reviewer-title">Директор по маркетингу, StartUp Inc</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-text">
+                        "Microsoft 365 значительно повысил продуктивность нашей команды. Возможность работать из любой точки мира с полным доступом к необходимым инструментам - это просто невероятно!"
+                    </div>
+                    <div class="review-date">10 ноября 2025</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">ИП</div>
+                        <div class="reviewer-info">
+                            <h3>Иван Петров</h3>
+                            <div class="reviewer-title">Ведущий разработчик, DevSolutions</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="review-text">
+                        "Visual Studio - лучшая IDE, с которой я работал. Интеллектуальные подсказки, отладчик и интеграция с GitHub делают разработку невероятно эффективной."
+                    </div>
+                    <div class="review-date">5 ноября 2025</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">ЕВ</div>
+                        <div class="reviewer-info">
+                            <h3>Елена Волкова</h3>
+                            <div class="reviewer-title">HR-директор, GlobalTech</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-text">
+                        "Teams стал незаменимым инструментом для нашей распределенной команды. Видеоконференции, чат и интеграция с другими приложениями - все в одном месте!"
+                    </div>
+                    <div class="review-date">1 ноября 2025</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">ДН</div>
+                        <div class="reviewer-info">
+                            <h3>Дмитрий Новиков</h3>
+                            <div class="reviewer-title">Владелец бизнеса, SmallBiz</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-text">
+                        "Dynamics 365 помог нам полностью автоматизировать бизнес-процессы. Теперь мы можем сосредоточиться на росте, а не на рутинных задачах."
+                    </div>
+                    <div class="review-date">28 октября 2025</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">ОС</div>
+                        <div class="reviewer-info">
+                            <h3>Ольга Соколова</h3>
+                            <div class="reviewer-title">Дата-аналитик, Analytics Pro</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <div class="review-text">
+                        "Power BI превратил наши данные в мощные инсайты. Визуализация и аналитика на высшем уровне. Единственный минус - крутая кривая обучения для новичков."
+                    </div>
+                    <div class="review-date">22 октября 2025</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-columns">
+                <div class="footer-column">
+                    <h4>Что нового?</h4>
+                    <div class="footer-links">
+                        <a href="copilot.html">Copilot для организаций</a>
+                        <a href="m365.html">Microsoft 365</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Microsoft Store</h4>
+                    <div class="footer-links">
+                        <a href="profile.html">Профиль учетной записи</a>
+                        <a href="returns.html">Возврат товаров</a>
+                        <a href="tracking.html">Отслеживание заказа</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Для образования</h4>
+                    <div class="footer-links">
+                        <a href="education.html">Microsoft для образования</a>
+                        <a href="education-devices.html">Устройства для образования</a>
+                        <a href="teams-education.html">Microsoft Teams для образования</a>
+                        <a href="m365-education.html">Microsoft 365 для образования</a>
+                        <a href="office-education.html">Office для образования</a>
+                        <a href="teacher-training.html">Подготовка и профессиональное развитие преподавателей</a>
+                        <a href="special-offers.html">Специальные предложения для учащихся и родителей</a>
+                        <a href="azure-students.html">Azure для учащихся</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Для бизнеса</h4>
+                    <div class="footer-links">
+                        <a href="cloud-business.html">Microsoft Cloud</a>
+                        <a href="security-business.html">Microsoft Security</a>
+                        <a href="azure-business.html">Azure</a>
+                        <a href="dynamics365-business.html">Dynamics 365</a>
+                        <a href="m365-business.html">Microsoft 365</a>
+                        <a href="advertising.html">Microsoft Advertising</a>
+                        <a href="m365-copilot-business.html">Microsoft 365 Copilot</a>
+                        <a href="teams-business.html">Microsoft Teams</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Разработчики и ИТ</h4>
+                    <div class="footer-links">
+                        <a href="dev-program.html">Программа Майкрософт для разработчиков</a>
+                        <a href="docs.html">Документация</a>
+                        <a href="learn.html">Microsoft Learn</a>
+                        <a href="community.html">Сообщество Microsoft Tech</a>
+                        <a href="marketplace.html">Microsoft Marketplace</a>
+                        <a href="power-platform.html">Microsoft Power Platform</a>
+                        <a href="visual-studio.html">Visual Studio</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Компания</h4>
+                    <div class="footer-links">
+                        <a href="careers.html">Вакансии</a>
+                        <a href="about.html">О корпорации Майкрософт</a>
+                        <a href="investors.html">Инвесторы</a>
+                        <a href="sustainability.html">Экологическая устойчивость</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-left">
+                    <div class="footer-language">
+                        <span>Русский (Казахстан)</span>
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <a href="privacy.html">Ваши варианты выбора параметров конфиденциальности</a>
+                    <a href="medical-privacy.html">Конфиденциальность медицинских сведений потребителей</a>
+                </div>
+                <div class="footer-bottom-right">
+                    <a href="contact.html">Связаться с Microsoft</a>
+                    <a href="privacy.html">Конфиденциальность</a>
+                    <a href="terms.html">Условия использования</a>
+                    <a href="trademarks.html">Товарные знаки</a>
+                    <a href="advertising.html">Сведения о рекламе</a>
+                    <div class="copyright">© Microsoft 2025</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.js"></script>
+
+<script>
+    // Безопасное добавление обработчиков событий
+    function addSafeEventListener(element, event, handler) {
+        if (element) {
+            element.addEventListener(event, handler);
+        }
+    }
+
+    // Хедер при скролле
+    addSafeEventListener(window, 'scroll', function () {
+        const header = document.querySelector('.microsoft-header');
+        if (header) {
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        }
+    });
+
+    // Выпадающее меню продуктов
+    const productsDropdown = document.querySelector('.all-products-dropdown');
+    const productsMenu = document.querySelector('.products-menu');
+    
+    if (productsDropdown && productsMenu) {
+        productsDropdown.addEventListener('click', function (e) {
+            e.stopPropagation();
+            productsDropdown.classList.toggle('active');
+            productsMenu.classList.toggle('active');
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!productsDropdown.contains(e.target)) {
+                productsDropdown.classList.remove('active');
+                productsMenu.classList.remove('active');
+            }
+        });
+    }
+
+    // Анимация при скролле
+    const animateElements = document.querySelectorAll('.animate-on-scroll');
+    if (animateElements.length > 0) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        animateElements.forEach(element => {
+            observer.observe(element);
+        });
+    }
+
+    // УДАЛЕН КОД, КОТОРЫЙ БЛОКИРОВАЛ ПЕРЕХОД ПО ССЫЛКАМ
+    // Вместо этого просто добавляем активный класс при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+        
+        document.querySelectorAll('.main-menu a').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === currentPath) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    });
+
+    // Поиск и аккаунт
+    addSafeEventListener(document.querySelector('.search-icon'), 'click', function () {
+        alert('Функция поиска будет доступна в полной версии');
+    });
+
+    addSafeEventListener(document.querySelector('.account-icon'), 'click', function () {
+        alert('Пожалуйста, войдите в свой аккаунт Microsoft');
+    });
+
+    // Клик по логотипу - переход на главную
+    addSafeEventListener(document.querySelector('.microsoft-logo'), 'click', function (e) {
+        e.preventDefault();
+        window.location.href = 'index.html';
+    });
+</script>
+
+    <script src="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.js"></script>
+</body>
+</html>

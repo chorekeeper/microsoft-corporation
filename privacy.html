@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Политика конфиденциальности – Microsoft</title>
+    <link rel="website icon" type="png"
+    href="./img/Microsoft_logo.svg-removebg-preview.png">
+    <link rel="stylesheet" href="style.css" class="rel">
+    
+    <!-- Semantic UI CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0078D4;
+            --primary-dark: #006CBE;
+            --dark-gray: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f8f9fa;
+            color: var(--dark-gray);
+            margin-top: 40px;
+            line-height: 1.8;
+        }
+
+        /* Header */
+        .microsoft-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .microsoft-header .ui.container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 40px;
+        }
+
+        .microsoft-logo {
+            display: flex;
+            align-items: center;
+            height: 30px;
+            cursor: pointer;
+        }
+
+        .microsoft-logo img {
+            height: 100%;
+        }
+
+        .main-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+
+        .main-menu a {
+            display: flex;
+            align-items: center;
+            height: 40px;
+            padding: 0 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .main-menu a:hover, .main-menu a.active {
+            color: var(--primary-blue);
+        }
+
+        .main-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-blue);
+            transition: all 0.2s ease;
+            transform: translateX(-50%);
+        }
+
+        .main-menu a:hover::after, .main-menu a.active::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        .search-icon, .account-icon {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+
+        .search-icon:hover, .account-icon:hover {
+            background-color: #f3f3f3;
+            color: var(--primary-blue);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #0078D4 0%, #0099FF 100%);
+            padding: 100px 0 60px;
+            color: white;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero .meta {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Navigation Sidebar */
+        .privacy-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 20px;
+        }
+
+        .sidebar-nav {
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .sidebar-nav h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .sidebar-nav .ui.vertical.menu {
+            width: 100%;
+            border: none;
+        }
+
+        .sidebar-nav .ui.vertical.menu .item {
+            border-radius: 4px;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.3rem;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .sidebar-nav .ui.vertical.menu .item:hover,
+        .sidebar-nav .ui.vertical.menu .item.active {
+            background-color: #e3f2fd;
+            color: var(--primary-blue);
+        }
+
+        /* Content Area */
+        .content-area {
+            background: white;
+            border-radius: 8px;
+            padding: 3rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .content-section {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .content-section:last-child {
+            border-bottom: none;
+        }
+
+        .content-section h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+        }
+
+        .content-section h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            color: var(--dark-gray);
+        }
+
+        .content-section p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .content-section ul {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        .content-section ul li {
+            margin-bottom: 0.8rem;
+            color: #555;
+        }
+
+        .ui.message.info-box {
+            background-color: #e3f2fd;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .highlight-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--primary-blue);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-blue);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 120, 212, 0.3);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #f3f3f3;
+            padding: 3rem 0;
+            border-top: 1px solid #eaeaea;
+            margin-top: 4rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 992px) {
+            .privacy-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar-nav {
+                position: relative;
+                top: 0;
+            }
+            
+            .main-menu {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .content-area {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="microsoft-header">
+        <div class="ui container">
+            <a href="index.html" class="microsoft-logo">
+                <img src="https://uhf.microsoft.com/images/microsoft/RE1Mu3b.png" alt="Microsoft" />
+            </a>
+            
+            <ul class="main-menu">
+                <li><a href="index.html">О компании</a></li>
+                <li><a href="office.html">Отзывы</a></li>
+                <li><a href="windows.html">Блог</a></li>
+                <li><a href="support.html">Команда</a></li>
+            </ul>
+            
+            <div class="header-actions">
+                <div class="search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="account-icon">
+                    <i class="far fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="ui container">
+            <h1>Политика конфиденциальности Microsoft</h1>
+            <div class="meta">Последнее обновление: Ноябрь 2025</div>
+            <a href="#" class="ui button large inverted">Что нового?</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="privacy-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar-nav">
+            <h3>Содержание</h3>
+            <div class="ui vertical menu">
+                <a class="item active" href="#intro">Введение</a>
+                <a class="item" href="#personal-data">Персональные данные</a>
+                <a class="item" href="#data-usage">Использование данных</a>
+                <a class="item" href="#data-sharing">Передача данных</a>
+                <a class="item" href="#data-access">Доступ к данным</a>
+                <a class="item" href="#cookies">Файлы cookie</a>
+                <a class="item" href="#children">Данные детей</a>
+                <a class="item" href="#security">Безопасность</a>
+                <a class="item" href="#contacts">Контакты</a>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content-area">
+            <!-- Introduction -->
+            <section id="intro" class="content-section">
+                <h2><i class="fas fa-shield-alt"></i> Введение</h2>
+                <p>Конфиденциальность важна для нас. Настоящее заявление о конфиденциальности объясняет, какие персональные данные обрабатывает Microsoft, как Microsoft обрабатывает их и для каких целей.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Microsoft предлагает широкий спектр продуктов</strong>, включая серверные продукты, используемые для эксплуатации предприятий по всему миру, устройства, которые вы используете дома, программное обеспечение, которое студенты используют в школе, и сервисы, которые разработчики используют для создания следующего поколения решений.</p>
+                </div>
+
+                <p>Ссылки на продукты Microsoft в этом заявлении включают сервисы Microsoft, веб-сайты, приложения, программное обеспечение, серверы и устройства.</p>
+            </section>
+
+            <!-- Personal Data Collection -->
+            <section id="personal-data" class="content-section">
+                <h2><i class="fas fa-database"></i> Персональные данные, которые мы собираем</h2>
+                
+                <p>Microsoft собирает данные от вас через наше взаимодействие с вами и через наши продукты. Вы предоставляете некоторые из этих данных напрямую, а некоторые мы получаем, собирая данные о вашем взаимодействии, использовании и опыте работы с нашими продуктами.</p>
+
+                <h3>Типы собираемых данных</h3>
+                <ul>
+                    <li><strong>Имя и контактные данные</strong> - Ваше имя, фамилия, адрес электронной почты, почтовый адрес, номер телефона и другие аналогичные контактные данные</li>
+                    <li><strong>Учетные данные</strong> - Пароли, подсказки для паролей и аналогичная информация безопасности, используемая для аутентификации и доступа к учетной записи</li>
+                    <li><strong>Демографические данные</strong> - Данные о вас, такие как ваш возраст, пол, страна и предпочитаемый язык</li>
+                    <li><strong>Платежные данные</strong> - Данные для обработки платежей, такие как номер вашего платежного инструмента и код безопасности</li>
+                    <li><strong>Данные об использовании</strong> - Данные о вашем использовании продуктов Microsoft, включая информацию о вашем оборудовании и программном обеспечении</li>
+                </ul>
+
+                <div class="ui message info-box">
+                    <div class="header">
+                        <i class="info circle icon"></i> Важно знать
+                    </div>
+                    <p>У вас есть выбор в отношении технологий, которые вы используете, и данных, которыми вы делитесь. Когда мы просим вас предоставить персональные данные, вы можете отказаться.</p>
+                </div>
+            </section>
+
+            <!-- Data Usage -->
+            <section id="data-usage" class="content-section">
+                <h2><i class="fas fa-cogs"></i> Как мы используем персональные данные</h2>
+                
+                <p>Microsoft использует собираемые нами данные для предоставления вам богатого интерактивного опыта. В частности, мы используем данные для:</p>
+
+                <div class="ui relaxed divided list">
+                    <div class="item">
+                        <i class="check circle icon" style="color: #0078D4;"></i>
+                        <div class="content">
+                            <div class="header">Предоставление наших продуктов</div>
+                            <div class="description">Включая обновление, защиту и устранение неполадок, а также предоставление поддержки</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <i class="check circle icon" style="color: #0078D4;"></i>
+                        <div class="content">
+                            <div class="header">Улучшение и разработка продуктов</div>
+                            <div class="description">Непрерывное совершенствование наших продуктов и разработка новых функций</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <i class="check circle icon" style="color: #0078D4;"></i>
+                        <div class="content">
+                            <div class="header">Персонализация</div>
+                            <div class="description">Персонализация наших продуктов и предоставление рекомендаций</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <i class="check circle icon" style="color: #0078D4;"></i>
+                        <div class="content">
+                            <div class="header">Реклама и маркетинг</div>
+                            <div class="description">Отправка рекламных сообщений, таргетинг рекламы и предоставление релевантных предложений</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Sharing -->
+            <section id="data-sharing" class="content-section">
+                <h2><i class="fas fa-share-alt"></i> Причины передачи персональных данных</h2>
+                
+                <p>Мы передаем ваши персональные данные с вашего согласия или по мере необходимости для завершения любой транзакции или предоставления любого продукта, который вы запросили или авторизовали.</p>
+
+                <h3>Когда мы передаем данные:</h3>
+                <ul>
+                    <li>С аффилированными лицами и дочерними компаниями, контролируемыми Microsoft</li>
+                    <li>С поставщиками, работающими от нашего имени</li>
+                    <li>Когда это требуется по закону или для ответа на юридический процесс</li>
+                    <li>Для защиты наших клиентов и обеспечения безопасности наших продуктов</li>
+                    <li>Для защиты прав и собственности Microsoft и наших клиентов</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <p><strong>Важно:</strong> Microsoft не продает ваши персональные данные. Мы передаем данные только в случаях, описанных в настоящей политике конфиденциальности.</p>
+                </div>
+            </section>
+
+            <!-- Data Access -->
+            <section id="data-access" class="content-section">
+                <h2><i class="fas fa-user-lock"></i> Как получить доступ и контролировать свои данные</h2>
+                
+                <p>Вы можете делать выбор в отношении сбора и использования ваших данных Microsoft. Вы можете контролировать свои персональные данные, полученные Microsoft, и осуществлять свои права на защиту данных.</p>
+
+                <h3>Ваши права включают:</h3>
+                <div class="ui four cards">
+                    <div class="card">
+                        <div class="content">
+                            <div class="header"><i class="eye icon"></i> Доступ</div>
+                            <div class="description">Вы можете запросить доступ к вашим персональным данным</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="content">
+                            <div class="header"><i class="edit icon"></i> Исправление</div>
+                            <div class="description">Вы можете запросить исправление неточных данных</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="content">
+                            <div class="header"><i class="trash icon"></i> Удаление</div>
+                            <div class="description">Вы можете запросить удаление ваших данных</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="content">
+                            <div class="header"><i class="download icon"></i> Экспорт</div>
+                            <div class="description">Вы можете получить копию ваших данных</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ui message info-box" style="margin-top: 2rem;">
+                    <p>Вы можете управлять своими данными через <strong>Панель конфиденциальности Microsoft</strong> на сайте <a href="https://account.microsoft.com/privacy" target="_blank">account.microsoft.com/privacy</a></p>
+                </div>
+            </section>
+
+            <!-- Cookies -->
+            <section id="cookies" class="content-section">
+                <h2><i class="fas fa-cookie-bite"></i> Файлы cookie и аналогичные технологии</h2>
+                
+                <p>Файлы cookie — это небольшие текстовые файлы, размещаемые на вашем устройстве для хранения данных, которые могут быть извлечены веб-сервером в домене, который разместил файл cookie.</p>
+
+                <h3>Мы используем файлы cookie для:</h3>
+                <ul>
+                    <li>Сохранения ваших предпочтений и настроек</li>
+                    <li>Входа в систему</li>
+                    <li>Предоставления персонализированной рекламы</li>
+                    <li>Борьбы с мошенничеством</li>
+                    <li>Анализа производительности продуктов</li>
+                </ul>
+
+                <p>Вы можете контролировать данные, собираемые с помощью файлов cookie. В большинстве веб-браузеров есть настройки, позволяющие ограничить использование файлов cookie веб-сайтами.</p>
+            </section>
+
+            <!-- Children -->
+            <section id="children" class="content-section">
+                <h2><i class="fas fa-child"></i> Сбор данных о детях</h2>
+                
+                <p>Для пользователей младше 13 лет или согласно законодательству их юрисдикции, некоторые продукты и сервисы Microsoft будут либо блокировать пользователей этого возраста, либо просить их получить согласие или разрешение от родителя или опекуна.</p>
+
+                <div class="highlight-box">
+                    <p><strong>Родительский контроль:</strong> Родители могут использовать Microsoft Family Safety для создания более безопасной среды для своей семейной группы с фильтрацией цифрового контента, ограничениями экранного времени и обменом местоположением.</p>
+                </div>
+
+                <p>После предоставления родительского согласия учетная запись ребенка обрабатывается так же, как и любая другая учетная запись. Ребенок может получать доступ к коммуникационным сервисам и свободно общаться с пользователями всех возрастов.</p>
+            </section>
+
+            <!-- Security -->
+            <section id="security" class="content-section">
+                <h2><i class="fas fa-lock"></i> Безопасность персональных данных</h2>
+                
+                <p>Microsoft стремится защищать безопасность ваших персональных данных. Мы используем различные технологии и процедуры безопасности для защиты ваших персональных данных от несанкционированного доступа, использования или раскрытия.</p>
+
+                <div class="ui three cards">
+                    <div class="card">
+                        <div class="content">
+                            <div class="center aligned header">
+                                <i class="shield alternate icon huge" style="color: #0078D4;"></i>
+                            </div>
+                            <div class="center aligned description">
+                                <strong>Шифрование</strong><br>
+                                Защита данных при передаче
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="content">
+                            <div class="center aligned header">
+                                <i class="server icon huge" style="color: #0078D4;"></i>
+                            </div>
+                            <div class="center aligned description">
+                                <strong>Безопасные серверы</strong><br>
+                                Ограниченный доступ к данным
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="content">
+                            <div class="center aligned header">
+                                <i class="users icon huge" style="color: #0078D4;"></i>
+                            </div>
+                            <div class="center aligned description">
+                                <strong>Обучение персонала</strong><br>
+                                Соблюдение политик безопасности
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contacts -->
+            <section id="contacts" class="content-section">
+                <h2><i class="fas fa-envelope"></i> Как связаться с нами</h2>
+                
+                <p>Если у вас есть вопросы, касающиеся конфиденциальности, или вопрос для команды Microsoft по вопросам конфиденциальности или сотрудника по защите данных, посетите нашу страницу <strong>поддержки по вопросам конфиденциальности</strong>.</p>
+
+                <div class="ui segment">
+                    <h3><i class="map marker alternate icon"></i> Наши адреса:</h3>
+                    <div class="ui list">
+                        <div class="item">
+                            <i class="building icon"></i>
+                            <div class="content">
+                                <div class="header">Microsoft Corporation</div>
+                                <div class="description">One Microsoft Way, Redmond, Washington 98052, USA<br>Телефон: +1 (425) 882-8080</div>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <i class="building icon"></i>
+                            <div class="content">
+                                <div class="header">Microsoft Ireland Operations Limited</div>
+                                <div class="description">One Microsoft Place, South County Business Park<br>Leopardstown, Dublin 18, Ireland<br>Телефон: +353 1 706 3117</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ui message info-box">
+                    <p><strong>Время ответа:</strong> Мы отвечаем на вопросы или проблемы в течение периода не более 30 дней или в сроки, требуемые законом.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Footer -->
+   <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-columns">
+                <div class="footer-column">
+                    <h4>Что нового?</h4>
+                    <div class="footer-links">
+                        <a href="copilot.html">Copilot для организаций</a>
+                        <a href="m365.html">Microsoft 365</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Microsoft Store</h4>
+                    <div class="footer-links">
+                        <a href="profile.html">Профиль учетной записи</a>
+                        <a href="returns.html">Возврат товаров</a>
+                        <a href="tracking.html">Отслеживание заказа</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Для образования</h4>
+                    <div class="footer-links">
+                        <a href="education.html">Microsoft для образования</a>
+                        <a href="education-devices.html">Устройства для образования</a>
+                        <a href="teams-education.html">Microsoft Teams для образования</a>
+                        <a href="m365-education.html">Microsoft 365 для образования</a>
+                        <a href="office-education.html">Office для образования</a>
+                        <a href="teacher-training.html">Подготовка и профессиональное развитие преподавателей</a>
+                        <a href="special-offers.html">Специальные предложения для учащихся и родителей</a>
+                        <a href="azure-students.html">Azure для учащихся</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Для бизнеса</h4>
+                    <div class="footer-links">
+                        <a href="cloud-business.html">Microsoft Cloud</a>
+                        <a href="security-business.html">Microsoft Security</a>
+                        <a href="azure-business.html">Azure</a>
+                        <a href="dynamics365-business.html">Dynamics 365</a>
+                        <a href="m365-business.html">Microsoft 365</a>
+                        <a href="advertising.html">Microsoft Advertising</a>
+                        <a href="m365-copilot-business.html">Microsoft 365 Copilot</a>
+                        <a href="teams-business.html">Microsoft Teams</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Разработчики и ИТ</h4>
+                    <div class="footer-links">
+                        <a href="dev-program.html">Программа Майкрософт для разработчиков</a>
+                        <a href="docs.html">Документация</a>
+                        <a href="learn.html">Microsoft Learn</a>
+                        <a href="community.html">Сообщество Microsoft Tech</a>
+                        <a href="marketplace.html">Microsoft Marketplace</a>
+                        <a href="power-platform.html">Microsoft Power Platform</a>
+                        <a href="visual-studio.html">Visual Studio</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Компания</h4>
+                    <div class="footer-links">
+                        <a href="careers.html">Вакансии</a>
+                        <a href="about.html">О корпорации Майкрософт</a>
+                        <a href="investors.html">Инвесторы</a>
+                        <a href="sustainability.html">Экологическая устойчивость</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-left">
+                    <div class="footer-language">
+                        <span>Русский (Казахстан)</span>
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <a href="privacy.html">Ваши варианты выбора параметров конфиденциальности</a>
+                    <a href="medical-privacy.html">Конфиденциальность медицинских сведений потребителей</a>
+                </div>
+                <div class="footer-bottom-right">
+                    <a href="contact.html">Связаться с Microsoft</a>
+                    <a href="privacy.html">Конфиденциальность</a>
+                    <a href="terms.html">Условия использования</a>
+                    <a href="trademarks.html">Товарные знаки</a>
+                    <a href="advertising.html">Сведения о рекламе</a>
+                    <div class="copyright">© Microsoft 2025</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.js"></script>
+
+<script>
+    // Безопасное добавление обработчиков событий
+    function addSafeEventListener(element, event, handler) {
+        if (element) {
+            element.addEventListener(event, handler);
+        }
+    }
+
+    // Хедер при скролле
+    addSafeEventListener(window, 'scroll', function () {
+        const header = document.querySelector('.microsoft-header');
+        if (header) {
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        }
+    });
+
+    // Выпадающее меню продуктов
+    const productsDropdown = document.querySelector('.all-products-dropdown');
+    const productsMenu = document.querySelector('.products-menu');
+    
+    if (productsDropdown && productsMenu) {
+        productsDropdown.addEventListener('click', function (e) {
+            e.stopPropagation();
+            productsDropdown.classList.toggle('active');
+            productsMenu.classList.toggle('active');
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!productsDropdown.contains(e.target)) {
+                productsDropdown.classList.remove('active');
+                productsMenu.classList.remove('active');
+            }
+        });
+    }
+
+    // Анимация при скролле
+    const animateElements = document.querySelectorAll('.animate-on-scroll');
+    if (animateElements.length > 0) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        animateElements.forEach(element => {
+            observer.observe(element);
+        });
+    }
+
+    // УДАЛЕН КОД, КОТОРЫЙ БЛОКИРОВАЛ ПЕРЕХОД ПО ССЫЛКАМ
+    // Вместо этого просто добавляем активный класс при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+        
+        document.querySelectorAll('.main-menu a').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === currentPath) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    });
+
+    // Поиск и аккаунт
+    addSafeEventListener(document.querySelector('.search-icon'), 'click', function () {
+        alert('Функция поиска будет доступна в полной версии');
+    });
+
+    addSafeEventListener(document.querySelector('.account-icon'), 'click', function () {
+        alert('Пожалуйста, войдите в свой аккаунт Microsoft');
+    });
+
+    // Клик по логотипу - переход на главную
+    addSafeEventListener(document.querySelector('.microsoft-logo'), 'click', function (e) {
+        e.preventDefault();
+        window.location.href = 'index.html';
+    });
+</script>
+</body>
+</html>
